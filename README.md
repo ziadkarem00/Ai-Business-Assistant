@@ -1,153 +1,116 @@
-# 📊 AI Business Assistant — Intelligent Sales Analytics, ML Forecasting & Sentiment Analysis
+# AI Business Assistant
 
-**منصة ذكية مدعومة بالذكاء الاصطناعي وتعلم الآلة لمساعدة أصحاب المتاجر والشركات على تحليل المبيعات، التنبؤ بالمبيعات المستقبلية، تحليل مشاعر وآراء العملاء، وتقديم توصيات عملية عبر مساعد ذكي (Chatbot) يدعم اللغتين العربية والإنجليزية.**
+**A bilingual retail analytics, forecasting and review-intelligence application.** Combines applied machine learning with a Streamlit dashboard and optional FastAPI service.
 
-An AI-powered decision-support platform designed to help business and store owners analyze historical sales data and customer reviews, forecast future demand using Machine Learning, and gauge customer satisfaction with products and services using Natural Language Processing (NLP). It includes a bilingual **Smart Business Chatbot** that answers owners' questions based strictly on real computed metrics and provides actionable recommendations to boost sales.
+منصة لتحليل المبيعات والتنبؤ بالطلب وتحليل آراء العملاء، مع مساعد أعمال باللغتين العربية والإنجليزية.
 
----
+![AI Business Assistant dashboard using generated synthetic store data](docs/preview.jpg)
 
-## ✨ Key Features
+*Actual local Streamlit application using the built-in synthetic data. The displayed financial figures are illustrative, not real business revenue.*
 
-1. **📊 Comprehensive Sales Analytics (`Pandas` & `Plotly`)**
-   - Tracks core business KPIs: **Total Revenue**, **Total Orders**, **Unique Customers**, **Units Sold**, and **Average Order Value (AOV)**.
-   - Interactive charts for **Monthly Revenue Trends**, **Top-Selling vs. Lowest-Performing Products**, and **Regional/Country Revenue Breakdown**.
-2. **📈 Machine Learning Sales Forecasting (`Random Forest`)**
-   - Engineers time-series lag features (`lag_1`, `lag_2`, `lag_3`, `lag_7`, `lag_14`), rolling window averages (`7-day` and `14-day` rolling mean/std), and calendar indicators (`day of week`, `is_weekend`, `month`).
-   - Evaluates a **Random Forest Regressor** against a baseline **Dummy Regressor** on a chronological 60-day test window using **MAE**, **RMSE**, and **R² Score**, and generates an interactive **14-to-90 Day Future Sales Forecast** with feature importance rankings.
-3. **💬 Customer Review Sentiment Analysis (`NLP`, `TF-IDF`, `Logistic Regression`)**
-   - Classifies customer feedback into **Positive**, **Neutral**, and **Negative** using uni-gram/bi-gram **TF-IDF Vectorization** and balanced **Logistic Regression** (supporting both **English** and **Arabic** reviews).
-   - Displays classification **Accuracy**, **Macro F1-Score**, **Confusion Matrix**, and extracts the **Top Customer Complaints** (most frequent negative phrases). Includes a live review tester with confidence scores.
-4. **🤖 Smart Bilingual Business Chatbot (English & Arabic)**
-   - Answers natural-language questions about best/worst products, total revenue, future sales trends, regional performance, and customer complaints using 100% real data from the analytics and ML pipelines.
-5. **💡 Actionable Business Recommendations**
-   - Automatically synthesizes insights from low-performing SKUs, top customer complaints, AOV benchmarks, and the 30-day forecast trend into prioritized action items.
+## What it demonstrates
 
----
+| Module | Implementation |
+| --- | --- |
+| Sales analytics | Pandas KPIs, monthly revenue trends, product and region rankings, Plotly charts |
+| Forecasting | Random Forest regressor vs. mean Dummy baseline; lag, rolling and calendar features; chronological holdout and recursive forecast |
+| Review intelligence | TF-IDF with unigrams/bigrams and balanced Logistic Regression; negative/neutral/positive labels; class probabilities and complaint extraction |
+| Business assistant | Bilingual, rule/intent-based answers grounded in calculated KPIs, product trends, reviews and forecasts; no external LLM API required |
+| Recommendations | Computed low-performing products, complaint patterns and projected trends |
 
-## 🛠️ Technologies Used
+The demo includes a seeded synthetic retail transaction dataset and generated Arabic/English reviews; no external dataset download or API key is needed.
 
-| Layer | Technologies & Libraries |
-| :--- | :--- |
-| **Programming Language** | Python 3.9+ |
-| **Data Manipulation & KPIs** | Pandas, NumPy, OpenPyXL |
-| **Machine Learning & NLP** | Scikit-learn (`RandomForestRegressor`, `DummyRegressor`, `TfidfVectorizer`, `LogisticRegression`), Joblib |
-| **Backend API** | FastAPI, Uvicorn, Pydantic |
-| **Frontend Dashboard** | Streamlit, Plotly Express (Bilingual EN/AR with RTL support) |
-| **Experimentation & Sequence** | Jupyter Notebook (`notebook/main.ipynb`) |
+## Quick start
 
----
+Python 3.9+ as documented by the project (verified locally with Python 3.12); use an isolated environment.
 
-## 📁 Project Structure
-
-The project is organized into a clean, modular architecture separating the **FastAPI Backend**, **Streamlit Frontend**, **Trained AI Models**, and **Jupyter Notebook**:
-
-```text
-ai_business_assistant/
-├── backend/                  # FastAPI backend server & core ML/analytics modules
-│   ├── __init__.py
-│   ├── main.py               # FastAPI REST API script (endpoints for KPIs, Forecast, Sentiment, Chat)
-│   ├── data_prep.py          # Data cleaning & built-in store dataset generator (no external CSV needed)
-│   ├── analytics.py          # Sales KPIs, product rankings, monthly & country aggregations
-│   ├── forecasting.py        # Random Forest time-series forecaster & baseline comparison
-│   ├── sentiment.py          # TF-IDF + Logistic Regression NLP pipeline & complaint extractor
-│   ├── assistant.py          # Bilingual Business Chatbot & recommendation engine
-│   └── i18n.py               # English & Arabic UI and chatbot translations
-├── frontend/                 # Streamlit Frontend application
-│   └── app.py                # Interactive Bilingual Streamlit Dashboard
-├── models/                   # Trained AI models & evaluation benchmark metrics
-│   ├── README.md             # Documentation of saved model files
-│   ├── metrics.json          # Saved evaluation metrics (MAE, RMSE, R2, Accuracy, F1)
-│   ├── forecaster.joblib     # Saved Random Forest model (auto-generated on run)
-│   └── sentiment.joblib      # Saved TF-IDF + Logistic Regression pipeline (auto-generated on run)
-├── notebook/                 # Step-by-step ML workflow & sequence
-│   └── main.ipynb            # Complete Jupyter Notebook showing EDA, training, evaluation & demo
-├── .gitignore                # Files excluded from GitHub (venv/, raw datasets, __pycache__/, *.joblib)
-├── requirements.txt          # Required Python packages and library versions
-└── README.md                 # Project documentation and usage guide
-```
-
-> **Note on Datasets & Virtual Environment (`venv`):**
-> - **No External Dataset Download Required:** You do **not** need to manually download external CSV datasets to run this project. `backend/data_prep.py` includes a built-in realistic store transaction and bilingual customer review generator so the project runs immediately out of the box. You can also upload any custom Sales `.csv`/`.xlsx` or Reviews `.csv` directly from the Streamlit sidebar!
-> - **`venv/` & Raw Data Ignored in Git:** Local virtual environments (`venv/`) and external dataset files are listed in `.gitignore` to keep the repository lightweight and clean.
-
----
-
-## 🚀 How to Use and Try the Project
-
-Follow these step-by-step instructions to set up, run, and test the project on your computer:
-
-### 1. Open the Project Folder
-Extract the project zip file and open a terminal (Command Prompt, PowerShell, or VS Code Terminal) inside the `ai_business_assistant` directory:
 ```bash
-cd ai_business_assistant
+git clone https://github.com/ziadkarem00/Ai-Business-Assistant.git
+cd Ai-Business-Assistant
+python -m venv .venv
 ```
 
-### 2. Create and Activate a Virtual Environment (`venv`)
-Creating a virtual environment keeps all project libraries isolated:
+Activate on Windows PowerShell: `.venv\Scripts\Activate.ps1`, or macOS/Linux: `source .venv/bin/activate`.
 
-- **On Windows (PowerShell / CMD):**
-  ```bash
-  python -m venv venv
-  venv\Scripts\activate
-  ```
-- **On macOS / Linux:**
-  ```bash
-  python3 -m venv venv
-  source venv/bin/activate
-  ```
-
-### 3. Install Required Libraries (`requirements.txt`)
-Install all needed packages with a single command:
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m streamlit run frontend/app.py
 ```
 
-### 4. Run the Streamlit Frontend Dashboard (Main App)
-Launch the interactive web dashboard:
+Open `http://localhost:8501`. The dashboard trains the models from the built-in data on first load, caches results and saves model artifacts locally. Select English or Arabic in the sidebar; explore Chatbot, Sales Analytics, Sales Forecasting, Sentiment Analysis and Recommendations.
+
+### Optional REST API
+
+The Streamlit app directly uses the backend modules. The separate API is useful for exploring integrations; it is not required to run the dashboard.
+
 ```bash
-streamlit run frontend/app.py
-```
-- Your browser will automatically open at **`http://localhost:8501`**.
-- The app will automatically load the built-in store dataset, train and save the models (`models/forecaster.joblib` and `models/sentiment.joblib`), and display all 5 interactive tabs.
-
-### 5. Run the FastAPI Backend Server (Optional REST API Mode)
-If you want to run and test the standalone FastAPI backend server:
-```bash
-uvicorn backend.main:app --reload --port 8000
-```
-- Open **`http://127.0.0.1:8000`** to verify the API status.
-- Open **`http://127.0.0.1:8000/docs`** to explore and test all endpoints interactively via the **Swagger UI** (`/api/kpis`, `/api/forecast`, `/api/sentiment`, `/api/sentiment/predict`, `/api/chat`, `/api/recommendations`).
-
-### 6. Explore the Jupyter Notebook (`notebook/main.ipynb`)
-To review the step-by-step Machine Learning sequence, open `notebook/main.ipynb` in **VS Code**, **Jupyter Notebook/Lab**, or upload it to **Google Colab**:
-```bash
-jupyter notebook notebook/main.ipynb
+python -m uvicorn backend.main:app --reload --port 8000
 ```
 
----
+Visit `http://127.0.0.1:8000/docs` for Swagger UI.
 
-## 🧪 What to Try Inside the Dashboard
+| Method | Route | Purpose |
+| --- | --- | --- |
+| GET | `/` | API status and record counts |
+| GET | `/api/kpis` | KPIs, product rankings, monthly and country summaries |
+| GET | `/api/forecast?days=30` | Evaluation, daily forecast and feature importances (7–90 days) |
+| GET | `/api/sentiment` | Review metrics, distribution and complaints |
+| POST | `/api/sentiment/predict` | Classify a review (`{"text":"Great delivery"}`) |
+| POST | `/api/chat` | Bilingual metric lookup (`{"question":"What are the top products?","lang":"en"}`) |
+| GET | `/api/recommendations?lang=en` | Actionable recommendations |
 
-Once the Streamlit app is open at `http://localhost:8501`, try these interactive features:
+## Bring your own data
 
-1. **Switch Languages (English / العربية):**
-   - Use the **Language / اللغة** toggle in the left sidebar to switch the entire dashboard, charts, chatbot, and recommendations between **English** and **Arabic (RTL)**.
-2. **Explore Sales Analytics & Forecast Horizon:**
-   - In **📊 Sales Analytics**, hover over the monthly revenue curve, top/bottom products, and country breakdown.
-   - In **📈 Sales Forecasting**, move the **Forecast Horizon** slider between **14 and 90 days** to see how the Random Forest model projects future revenue and which lag/rolling features matter most.
-3. **Test Live Customer Sentiment (Tab 3 — 💬 Sentiment Analysis):**
-   - Scroll to **Test Live Sentiment Analysis** and enter any review in English or Arabic, then click **Analyze Sentiment**:
-     - *Positive example (EN):* `"The build quality is great and delivery was super fast!"`
-     - *Negative example (EN):* `"Late delivery took over two weeks and the item arrived damaged."`
-     - *Positive example (AR):* `"جودة ممتازة جداً والتوصيل سريع والخدمة رائعة"`
-     - *Negative example (AR):* `"التوصيل متأخر جداً والجودة سيئة والخامة ضعيفة"`
-4. **Chat with the AI Business Assistant (Tab 4 — 🤖 Business Chatbot):**
-   - Click any of the **Quick Questions** buttons at the top of the chat tab, or type questions like:
-     - `"What are the top selling products?"` / `"إيه أكتر المنتجات مبيعاً؟"`
-     - `"What are the lowest selling products?"` / `"إيه أقل المنتجات مبيعاً؟"`
-     - `"What is our total revenue and average order value?"` / `"كم إجمالي المبيعات ومتوسط الطلب؟"`
-     - `"Will sales increase or decrease in the next 30 days?"` / `"هل المبيعات متوقع تزيد ولا تقل؟"`
-     - `"What are customers complaining about the most?"` / `"العملاء بيشتكوا من إيه؟"`
-     - `"Give me recommendations to boost sales"` / `"أعطني توصيات لزيادة المبيعات"`
-5. **Upload Your Own Store Data (Optional):**
-   - Use the sidebar file uploaders to upload your own Sales `.csv`/`.xlsx` (`InvoiceNo, Description, Quantity, InvoiceDate, UnitPrice, CustomerID, Country`) or Reviews `.csv` (`review, sentiment`) to dynamically retrain the models on your custom dataset.
+Use the Streamlit sidebar to upload sales CSV/XLSX and reviews CSV. Start with enough historical days to build the lagged features and evaluate a holdout.
+
+| Sales column | Meaning |
+| --- | --- |
+| InvoiceNo | Order/invoice identifier |
+| Description | Product name |
+| Quantity | Positive units sold |
+| InvoiceDate | Parseable transaction date |
+| UnitPrice | Positive price per unit |
+| CustomerID | Optional customer identifier |
+| Country | Optional country/region |
+
+Reviews need `review` (text) and `sentiment` (negative, neutral, positive). Use a sufficiently large, varied labeled dataset with all classes. Custom data may require cleaning and produces different metrics.
+
+## Evaluation on generated data
+
+The repository contains an earlier metrics snapshot in [models/metrics.json](models/metrics.json). A fresh local run using Python 3.12.16, pandas 2.2.3 and scikit-learn 1.8.0 produced the following **synthetic-data results** (12,545 transaction rows, 1,600 generated reviews):
+
+| Forecast model | MAE | RMSE | R² |
+| --- | ---: | ---: | ---: |
+| Random Forest | 652.75 | 821.52 | 0.563 |
+| Mean baseline | 1,077.07 | 1,404.35 | -0.278 |
+
+The generated-review holdout produced 1.000 accuracy and 1.000 macro F1 in this run. This reflects the very regular generated language patterns; it is **not evidence of real-world classification accuracy**. Versions, data, split and training settings affect results. A practical deployment needs external temporal validation, diverse labeled reviews, uncertainty estimates and data-quality checks.
+
+The forecasting model uses lag features (1, 2, 3, 7, 14 days), rolling statistics and calendar signals. The sentiment pipeline uses TF-IDF and Logistic Regression. Fall-back implementations exist when scikit-learn is unavailable; use the listed dependency for the documented ML workflow.
+
+## Structure
+
+```
+backend/
+  main.py          FastAPI routes
+  data_prep.py     cleaning + synthetic data generation
+  analytics.py     KPIs and aggregations
+  forecasting.py   features, model training and predictions
+  sentiment.py     review classification and complaint extraction
+  assistant.py     data-driven Q&A and recommendations
+  i18n.py          EN/AR translations
+frontend/app.py    Streamlit application and bilingual dashboard
+models/            saved metrics and generated model artifacts
+notebook/main.ipynb  exploratory/training notebook
+requirements.txt
+```
+
+The notebook documents EDA, training and evaluation. To run it, install Jupyter separately in the environment and open `notebook/main.ipynb`.
+
+## Verification and limitations
+
+The built-in data generator, forecast, sentiment pipeline, KPI calculations, rule-based assistant and Streamlit Analytics/Forecast/Sentiment tabs were exercised locally. No private customer dataset or deployed service was tested. The optional API is intended for local development; add authentication, stricter CORS, storage/data-retention safeguards and robust dataset validation before exposing it publicly.
+
+## Licensing
+
+The project is publicly viewable but there is no explicit project license file yet. The original project and any contributors should agree on licensing before a license is added; dependencies retain their respective licenses.

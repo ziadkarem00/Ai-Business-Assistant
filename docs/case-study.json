@@ -1,0 +1,117 @@
+{
+  "python": "3.12.10",
+  "packages": {
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.9.1",
+    "fastapi": "0.123.10",
+    "httpx": "0.28.1"
+  },
+  "sample": {
+    "project": "AI Business Assistant API",
+    "status": "online",
+    "sales_records": 12545,
+    "review_records": 1600,
+    "docs_url": "/docs"
+  },
+  "kpis": {
+    "revenue": 1270826.48,
+    "orders": 7887,
+    "customers": 449,
+    "avg_order": 161.13,
+    "units_sold": 21937
+  },
+  "leader": {
+    "Description": "Smart Fitness Watch Pro",
+    "Revenue": 314167.0,
+    "Quantity": 2426,
+    "Orders": 1381
+  },
+  "one_day": {
+    "RandomForest": {
+      "MAE": 653.08,
+      "RMSE": 821.51,
+      "R2": 0.563
+    },
+    "DummyBaseline": {
+      "MAE": 1077.07,
+      "RMSE": 1404.35,
+      "R2": -0.278
+    }
+  },
+  "seasonal_naive_mae": 1081.95,
+  "next_week_illustrative": [
+    {
+      "Date": "2026-10-01",
+      "Forecast": 4646.96
+    },
+    {
+      "Date": "2026-10-02",
+      "Forecast": 5087.88
+    },
+    {
+      "Date": "2026-10-03",
+      "Forecast": 5721.61
+    },
+    {
+      "Date": "2026-10-04",
+      "Forecast": 3377.8
+    },
+    {
+      "Date": "2026-10-05",
+      "Forecast": 3436.66
+    },
+    {
+      "Date": "2026-10-06",
+      "Forecast": 3797.74
+    },
+    {
+      "Date": "2026-10-07",
+      "Forecast": 4014.11
+    }
+  ],
+  "random_review_split": {
+    "accuracy": 1.0,
+    "f1_macro": 1.0,
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "confusion": [
+      [
+        90,
+        0,
+        0
+      ],
+      [
+        0,
+        64,
+        0
+      ],
+      [
+        0,
+        0,
+        166
+      ]
+    ]
+  },
+  "new_reviews": {
+    "accuracy": 0.5,
+    "macro_f1": 0.49927849927849927,
+    "predictions": [
+      "positive",
+      "positive",
+      "positive",
+      "negative",
+      "negative",
+      "positive",
+      "positive",
+      "positive",
+      "negative",
+      "neutral",
+      "positive",
+      "neutral"
+    ]
+  }
+}

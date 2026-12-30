@@ -88,6 +88,10 @@ The generated-review holdout produced 1.000 accuracy and 1.000 macro F1 in this 
 
 The forecasting model uses lag features (1, 2, 3, 7, 14 days), rolling statistics and calendar signals. The sentiment pipeline uses TF-IDF and Logistic Regression. Fall-back implementations exist when scikit-learn is unavailable; use the listed dependency for the documented ML workflow.
 
+### Reproduce the retail case study
+
+See the [case study](docs/case-study.md) for a repeatable FastAPI walkthrough on synthetic data, including a same-weekday forecasting baseline and twelve separately written English and Egyptian Arabic reviews. The broader review test achieved 6/12 correct (macro F1 about 0.499); use human review for complaints. The forecast holdout measures rolling one-day predictions with prior actuals, not verified multi-day forecast accuracy.
+
 ## Structure
 
 ```
@@ -109,7 +113,7 @@ The notebook documents EDA, training and evaluation. To run it, install Jupyter 
 
 ## Verification and limitations
 
-The built-in data generator, forecast, sentiment pipeline, KPI calculations, rule-based assistant and Streamlit Analytics/Forecast/Sentiment tabs were exercised locally. No private customer dataset or deployed service was tested. The optional API is intended for local development; add authentication, stricter CORS, storage/data-retention safeguards and robust dataset validation before exposing it publicly.
+The built-in data generator, forecast, sentiment pipeline, KPI calculations, rule-based assistant and Streamlit Analytics/Forecast/Sentiment tabs were exercised locally. No private customer dataset or deployed service was tested. The current upload workflow and shared model caches are designed for local use, not a public multi-user deployment; use only synthetic data in a hosted demo until upload isolation and artifact retention are addressed. The optional API is intended for local development; add authentication, stricter CORS, storage/data-retention safeguards and robust dataset validation before exposing it publicly.
 
 ## Licensing
 
